@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Tests balance</title>
+<script src="../js/balance-logic.js"></script>
+<pre id="o"></pre>
+<script>
+const B = BalanceLogic, out = [];
+function eq(n, a, b) { out.push((a === b ? 'OK   ' : 'FAIL ') + n + (a === b ? '' : ` (obtenu ${a}, attendu ${b})`)); }
+eq('total 500+500', B.total([500, 500]), 1000);
+eq('total 100+250+500+1000', B.total([100, 250, 500, 1000]), 1850);
+eq('équilibre', B.tilt(1000, 1000), 0);
+eq('droite plus lourde > 0', B.tilt(0, 1000) > 0, true);
+eq('gauche plus lourde < 0', B.tilt(1000, 750) < 0, true);
+eq('plafonné à 15°', B.tilt(0, 9000), 15);
+eq('format 1000', B.format(1000), '1 000 g = 1 kg');
+eq('format 750', B.format(750), '750 g');
+document.getElementById('o').textContent = out.join('\n');
+</script>

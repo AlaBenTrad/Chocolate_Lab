@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le laboratoire des balances</title>
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/balance-logic.js"></script>
+<script src="js/lab.js"></script>
+<style>
+  #help{position:fixed;left:12px;bottom:12px;z-index:9;max-width:340px;padding:10px 14px;border-radius:14px;
+    background:#3b1d0e;color:#fff3e0;font:600 15px/1.4 "Trebuchet MS",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="help">Glisse un poids de l'étagère vers un plateau avec la souris ou le doigt. Clique sur « VR » pour mettre le casque.</div>
+<a-scene shelf renderer="colorManagement:true" background="color:#f6c1d9" vr-mode-ui="enabled:true">
+  <!-- caméra + manettes -->
+  <a-entity id="rig" position="0 0 0.6" wasd-controls="acceleration:20">
+    <a-entity id="cam" camera look-controls position="0 1.6 0"></a-entity>
+    <a-entity laser-controls="hand:left" raycaster="objects:.grabbable;far:3" vr-grab></a-entity>
+    <a-entity laser-controls="hand:right" raycaster="objects:.grabbable;far:3" vr-grab></a-entity>
+  </a-entity>
+
+  <!-- lumières -->
+  <a-entity light="type:ambient;color:#fff2e6;intensity:0.9"></a-entity>
+  <a-entity light="type:directional;intensity:0.8" position="1 4 2"></a-entity>
+
+  <!-- salle -->
+  <a-plane rotation="-90 0 0" width="12" height="12" position="0 0 -2" color="#8b5a3c"></a-plane>
+  <a-plane position="0 2 -5" width="12" height="4" color="#ff9ec4"></a-plane>
+  <a-plane position="-6 2 -2" rotation="0 90 0" width="12" height="4" color="#ffd89e"></a-plane>
+  <a-plane position="6 2 -2" rotation="0 -90 0" width="12" height="4" color="#ffd89e"></a-plane>
+  <a-cylinder position="-3.5 1.5 -4.5" radius="0.4" height="3" color="#c0763f"></a-cylinder>
+  <a-cylinder position="3.5 1.5 -4.5" radius="0.4" height="3" color="#c0763f"></a-cylinder>
+  <a-sphere position="-3.5 3.2 -4.5" radius="0.5" color="#ff4d6d"></a-sphere>
+  <a-sphere position="3.5 3.2 -4.5" radius="0.5" color="#4cc9f0"></a-sphere>
+  <a-text value="Usine de chocolat de Willy Wonka" position="0 3.4 -4.9" align="center" width="9" color="#3b1d0e"></a-text>
+
+  <!-- table centrale -->
+  <a-box position="0 0.95 -1.5" width="3" height="0.1" depth="1.4" color="#5a2e18"></a-box>
+  <a-box position="-1.3 0.45 -1.5" width="0.12" height="0.9" depth="1.2" color="#7a4228"></a-box>
+  <a-box position="1.3 0.45 -1.5" width="0.12" height="0.9" depth="1.2" color="#7a4228"></a-box>
+  <!-- sacs de chocolat (décor) -->
+  <a-box position="-1.25 1.1 -2.0" width="0.25" height="0.2" depth="0.18" color="#b5651d" rotation="0 20 0"></a-box>
+  <a-box position="1.25 1.1 -2.0" width="0.25" height="0.2" depth="0.18" color="#ff6b9d" rotation="0 -15 0"></a-box>
+
+  <!-- balance -->
+  <a-cylinder position="0 1.025 -1.6" radius="0.35" height="0.05" color="#ffd166"></a-cylinder>
+  <a-cylinder position="0 1.4 -1.6" radius="0.04" height="0.75" color="#ffd166"></a-cylinder>
+  <a-entity id="beam" position="0 1.75 -1.6">
+    <a-box width="1.5" height="0.05" depth="0.05" color="#e07a1f"></a-box>
+    <a-sphere radius="0.07" color="#ef476f"></a-sphere>
+  </a-entity>
+  <a-entity id="pan-left" position="-0.7 1.25 -1.6">
+    <a-cylinder radius="0.3" height="0.03" color="#c9d6df" material="metalness:0.5"></a-cylinder>
+    <a-cylinder position="0 0.25 0" radius="0.01" height="0.5" color="#999"></a-cylinder>
+  </a-entity>
+  <a-entity id="pan-right" position="0.7 1.25 -1.6">
+    <a-cylinder radius="0.3" height="0.03" color="#c9d6df" material="metalness:0.5"></a-cylinder>
+    <a-cylinder position="0 0.25 0" radius="0.01" height="0.5" color="#999"></a-cylinder>
+  </a-entity>
+  <a-text id="txt-left" value="0 g" position="-0.7 2.1 -1.6" align="center" width="2.2" color="#3b1d0e"></a-text>
+  <a-text id="txt-right" value="0 g" position="0.7 2.1 -1.6" align="center" width="2.2" color="#3b1d0e"></a-text>
+
+  <!-- tableau des défis (les 4 défis arrivent à l'étape suivante) -->
+  <a-box position="0 2.9 -3.2" width="3.6" height="1.2" depth="0.08" color="#2d1608"></a-box>
+  <a-text id="board" value="Défi 1 : atteins 1 kg !&#10;Pose des poids sur le plateau de droite." position="0 2.9 -3.15" align="center" width="3.2" color="#fff3e0"></a-text>
+</a-scene>
+</body>
+</html>
